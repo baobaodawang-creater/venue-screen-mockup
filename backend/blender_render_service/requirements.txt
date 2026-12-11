@@ -1,0 +1,15 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic>=2.10
+python-dotenv>=1.0
+python-multipart>=0.0.12
+
+# Gemini 2.5 Flash Image (Nano Banana) — unified SDK (DDR-006: google-generativeai deprecated)
+google-genai>=1.0
+pillow>=10.4
+requests>=2.32
+
+# QC (DDR-009): SSIM-based non-screen preservation
+opencv-python>=4.10
+numpy>=2.0
+scikit-image>=0.24

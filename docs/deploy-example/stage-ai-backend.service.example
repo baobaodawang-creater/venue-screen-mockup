@@ -1,0 +1,22 @@
+# Example systemd unit. Placeholders: /srv/stage-ai, www-data.
+[Unit]
+Description=stage-ai FastAPI backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/stage-ai/backend/blender_render_service
+# .env holds USE_VERTEX_AI / GOOGLE_CLOUD_PROJECT / GOOGLE_CLOUD_LOCATION and,
+# if needed, GOOGLE_APPLICATION_CREDENTIALS pointing at a file readable by
+# this user. Keep it outside version control.
+EnvironmentFile=/srv/stage-ai/backend/blender_render_service/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/srv/stage-ai/backend/blender_render_service/.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8001
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
